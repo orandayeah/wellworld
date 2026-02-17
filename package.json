@@ -1,0 +1,10 @@
+{
+  "name": "wellworld-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "wellworld app static preview server",
+  "scripts": {
+    "preview": "node server.js",
+    "dev": "node server.js"
+  }
+}
