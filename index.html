@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>wellworld app</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="simple">
+    <header class="hero">
+      <p class="app-name">wellworld app</p>
+      <h1>wellworld</h1>
+      <p class="lead">なんでもできる、がここにある。</p>
+      <p>
+        遊園地・温泉・キャンプ・ホテルがそろう複合型リゾート。見やすく、わかりやすく、
+        一日をスムーズに楽しむための公式アプリです。
+      </p>
+    </header>
+
+    <main class="container">
+      <section class="card compact">
+        <h2>システムメッセージ（レイニー）</h2>
+        <div class="inline-actions">
+          <button id="beforeEntryBtn" class="secondary">入場前</button>
+          <button id="duringStayBtn" class="secondary">入場中</button>
+          <button id="afterExitBtn" class="secondary">退園後</button>
+        </div>
+        <p id="rainyMessage" class="message">やあ！楽しんでね！</p>
+      </section>
+
+      <section class="card compact">
+        <h2>着せ替えテーマ</h2>
+        <p>デフォルトはシンプルテーマ（ホワイト）です。</p>
+        <div class="inline-actions">
+          <button id="simpleThemeBtn">シンプル</button>
+          <button id="calmThemeBtn" class="secondary">カーム</button>
+        </div>
+      </section>
+
+      <section class="card compact">
+        <h2>スマートチェックイン</h2>
+        <form id="checkInForm" class="checkin-form">
+          <label>予約番号 <input id="reservationCode" placeholder="例: WW-2026-0001" /></label>
+          <label>代表者名 <input id="guestName" placeholder="例: 山田 花子" /></label>
+          <button type="submit">チェックインする</button>
+        </form>
+        <p id="checkInResult" class="message muted">未チェックイン</p>
+      </section>
+
+      <section class="card">
+        <h2>ミニアプリナビ</h2>
+        <div class="mini-grid" id="miniAppGrid"></div>
+      </section>
+
+      <section class="card">
+        <h2>6つのエリア</h2>
+        <ul id="areaList" class="list-grid"></ul>
+      </section>
+
+      <section class="card">
+        <h2>アトラクション一覧（全29）</h2>
+        <div class="filters">
+          <select id="areaFilter"><option value="all">エリア（すべて）</option></select>
+          <select id="typeFilter">
+            <option value="all">タイプ（すべて）</option>
+            <option value="ride">ride</option>
+            <option value="experience">experience</option>
+            <option value="show">show</option>
+          </select>
+          <input id="keywordFilter" placeholder="名称で検索" />
+        </div>
+        <ul id="attractionList" class="list-grid"></ul>
+      </section>
+
+      <section class="card split">
+        <div>
+          <h2>ショー & Lucky Show</h2>
+          <ul id="showList" class="list-grid"></ul>
+        </div>
+        <div>
+          <h2>チケット</h2>
+          <form id="ticketForm" class="ticket-form">
+            <label>券種
+              <select id="passType"></select>
+            </label>
+            <label>大人 <input type="number" id="adultCount" min="0" value="2" /></label>
+            <label>子ども <input type="number" id="childCount" min="0" value="1" /></label>
+            <button type="submit">料金を計算</button>
+          </form>
+          <p id="ticketResult" class="message">合計: ¥0</p>
+        </div>
+      </section>
+
+      <section class="card split">
+        <div>
+          <h2>レストラン（抜粋）</h2>
+          <ul id="restaurantList" class="list-grid"></ul>
+        </div>
+        <div>
+          <h2>ショップ（抜粋）</h2>
+          <ul id="shopList" class="list-grid"></ul>
+        </div>
+      </section>
+
+      <section class="card split">
+        <div>
+          <h2>Wellworld Station</h2>
+          <p>バスターミナル。Wellworld↔最寄駅「wellcome & CUルート」と、周辺施設を巡る「roundallルート」を運行。ICカード対応、1区間から買える station pass あり。</p>
+        </div>
+        <div>
+          <h2>周辺施設</h2>
+          <ul class="list-grid">
+            <li class="item">コロンのゆ（至福のテーマポート形ゆめぐり温泉）</li>
+            <li class="item">ワールストーンホテル（最高の想ひ出に。）</li>
+            <li class="item">ワンハンド・ファクトリ（5:00-8:00 / 21:00-24:00）</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button>ホーム</button>
+      <button>マップ</button>
+      <button>Letpass</button>
+      <button>Order</button>
+      <button>My page</button>
+    </nav>
+
+    <script src="app.js"></script>
+  </body>
+</html>
